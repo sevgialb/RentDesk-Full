@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-chalk: #f3f2ee;
+  --color-chassis: #eae8e1;
+  --color-surface: #ffffff;
+  --color-line: #dddbd3;
+  --color-line-strong: #c8c5bb;
+  --color-ink: #181816;
+  --color-ink-muted: #68665f;
+  --color-braun-orange: #eb4f17;
+  --color-braun-green: #24844f;
+  --color-braun-amber: #c07410;
+  --color-braun-red: #c43028;
+  --color-lcd: #eceee8;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image: radial-gradient(
+      rgb(24 24 22 / 7%) 0.75px,
+      transparent 0.75px
+    );
+    background-size: 20px 20px;
+  }
+}
+
+.hardware-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 90%) inset,
+    0 1px 2px rgb(24 24 22 / 4%),
+    0 10px 28px rgb(24 24 22 / 4%);
+}
+
+.hardware-recess {
+  background: var(--color-lcd);
+  border: 1px solid rgb(24 24 22 / 10%);
+  box-shadow:
+    inset 0 2px 4px rgb(24 24 22 / 7%),
+    0 1px 0 rgb(255 255 255 / 85%);
+}
+
+@keyframes logo-trace-loader-loop {
+  to {
+    stroke-dashoffset: -1;
+  }
+}

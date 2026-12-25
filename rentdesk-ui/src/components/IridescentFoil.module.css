@@ -1,0 +1,92 @@
+.surface {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f9f8f4 0%, #eae8e0 55%, #dedcd2 100%);
+  border: 1px solid rgb(24 24 22 / 14%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    inset 0 -1px 0 rgb(24 24 22 / 8%),
+    0 2px 4px rgb(24 24 22 / 5%),
+    0 14px 30px rgb(24 24 22 / 9%);
+}
+
+.foil,
+.film,
+.pearl,
+.shine,
+.glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.foil {
+  opacity: 0.24;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0%) 0px,
+      rgb(255 255 255 / 45%) 1px,
+      rgb(255 255 255 / 0%) 3px
+    ),
+    linear-gradient(
+      125deg,
+      #d8e2dc 0%,
+      #f2e9e4 28%,
+      #dfe7fd 52%,
+      #f4efe1 76%,
+      #d8e2dc 100%
+    );
+  background-size: 180% 180%;
+  background-position: var(--foil-shift) var(--foil-y-shift);
+  mix-blend-mode: multiply;
+}
+
+.film {
+  opacity: 0.35;
+  background: radial-gradient(
+    circle at var(--pointer-x) var(--pointer-y),
+    rgb(255 255 255 / 78%),
+    rgb(255 255 255 / 0%) 52%
+  );
+  mix-blend-mode: overlay;
+}
+
+.pearl {
+  opacity: 0.22;
+  background: linear-gradient(
+    var(--shine-angle),
+    transparent 18%,
+    rgb(255 255 255 / 80%) 45%,
+    transparent 70%
+  );
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.shine {
+  z-index: 3;
+  opacity: var(--shine-opacity);
+  background: linear-gradient(
+    var(--shine-angle),
+    transparent 35%,
+    rgb(255 255 255 / 26%) 50%,
+    transparent 65%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.glare {
+  z-index: 4;
+  background: radial-gradient(
+    circle at var(--glare-x) var(--glare-y),
+    rgb(255 255 255 / 32%) 0%,
+    transparent 45%
+  );
+  mix-blend-mode: screen;
+}
